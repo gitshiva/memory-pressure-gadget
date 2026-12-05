@@ -1,6 +1,6 @@
 # Product Goal
 
-[https://github.com/ashiva-personal/macos-memory-pressure-dashboard](https://github.com/ashiva-personal/macos-memory-pressure-dashboard)
+[https://github.com/gitshiva/memory-pressure-gadget](https://github.com/gitshiva/memory-pressure-gadget)
 
 The goal of this project is to create a macOS widget that displays the memory pressure of the system.
 

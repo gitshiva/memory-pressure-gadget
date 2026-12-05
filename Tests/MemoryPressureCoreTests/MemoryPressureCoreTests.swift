@@ -118,7 +118,7 @@ struct MemoryPressureCoreTests {
         #expect(RefreshIntervalBounds.clamp(60) == 60)
         #expect(RefreshIntervalBounds.clamp(120) == 60)
 
-        let suiteName = "com.ashiva.memory-pressure-gadget.tests.\(UUID().uuidString)"
+        let suiteName = "com.gitshiva.memory-pressure-gadget.tests.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suiteName)!
         defer { defaults.removePersistentDomain(forName: suiteName) }
 

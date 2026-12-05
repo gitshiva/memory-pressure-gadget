@@ -3,7 +3,7 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 APP_NAME="MemoryPressureGadget"
-BUNDLE_ID="com.ashiva.memory-pressure-gadget"
+BUNDLE_ID="com.gitshiva.memory-pressure-gadget"
 VERSION="${VERSION:-0.1.0}"
 DIST_DIR="${ROOT_DIR}/dist"
 APP_BUNDLE="${DIST_DIR}/${APP_NAME}.app"

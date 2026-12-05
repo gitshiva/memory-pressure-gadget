@@ -56,9 +56,9 @@ This creates `dist/MemoryPressureGadget.app` and `dist/MemoryPressureGadget-0.1.
 After cutting a release tag `v0.1.0` on GitHub and replacing the `REPLACE_WITH_*` SHA-256 placeholders, users can install via your tap:
 
 ```bash
-brew install --cask ashiva-personal/tap/memory-pressure-gadget
+brew install --cask gitshiva/tap/memory-pressure-gadget
 # or CLI only:
-brew install ashiva-personal/tap/memory-pressure-gadget
+brew install gitshiva/tap/memory-pressure-gadget
 ```
 
 To uninstall:
