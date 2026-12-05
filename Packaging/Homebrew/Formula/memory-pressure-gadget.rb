@@ -5,10 +5,10 @@ class MemoryPressureGadget < Formula
   sha256 "REPLACE_WITH_SOURCE_TARBALL_SHA256"
   license "MIT"
 
-  depends_on :macos
+  depends_on macos: :tahoe
 
   def install
-    system "swift", "build", "--disable-sandbox", "-c", "release", "--product", "memory-pressure-gadget"
+    system "swift", "build", *std_swift_args, "--product", "memory-pressure-gadget"
     bin.install ".build/release/memory-pressure-gadget"
   end
 

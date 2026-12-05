@@ -1,0 +1,67 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-26
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run unit tests
+        run: swift test
+
+      - name: Build app bundle and release archive
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          CLEAN_VERSION="${VERSION#v}"
+          VERSION="${CLEAN_VERSION}" ./scripts/build-app.sh
+
+      - name: Compute checksums and release notes
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          CLEAN_VERSION="${TAG_NAME#v}"
+          ZIP_FILE="dist/MemoryPressureGadget-${CLEAN_VERSION}-macos.zip"
+          ZIP_SHA256="$(shasum -a 256 "${ZIP_FILE}" | awk '{print $1}')"
+
+          SRC_TARBALL="dist/source-${TAG_NAME}.tar.gz"
+          curl -fsSL "https://github.com/${REPO}/archive/refs/tags/${TAG_NAME}.tar.gz" -o "${SRC_TARBALL}"
+          SRC_SHA256="$(shasum -a 256 "${SRC_TARBALL}" | awk '{print $1}')"
+          rm -f "${SRC_TARBALL}"
+
+          {
+            echo "${ZIP_SHA256}  MemoryPressureGadget-${CLEAN_VERSION}-macos.zip"
+            echo "${SRC_SHA256}  ${TAG_NAME}.tar.gz"
+          } > dist/checksums.txt
+
+          cat > dist/release-notes.md <<EOF
+          ## Memory Pressure Gadget ${TAG_NAME}
+
+          ### Homebrew Tap Checksums
+          - **Cask (\`MemoryPressureGadget-${CLEAN_VERSION}-macos.zip\`) sha256:** \`${ZIP_SHA256}\`
+          - **Formula (\`${TAG_NAME}.tar.gz\`) sha256:** \`${SRC_SHA256}\`
+          EOF
+
+          cat dist/release-notes.md >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          CLEAN_VERSION="${TAG_NAME#v}"
+          gh release create "${TAG_NAME}" \
+            "dist/MemoryPressureGadget-${CLEAN_VERSION}-macos.zip" \
+            "dist/checksums.txt" \
+            --title "Memory Pressure Gadget ${TAG_NAME}" \
+            --notes-file dist/release-notes.md
