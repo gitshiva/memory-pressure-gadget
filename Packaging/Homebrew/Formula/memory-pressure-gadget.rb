@@ -1,8 +1,8 @@
 class MemoryPressureGadget < Formula
-  desc "Lightweight macOS CLI for checking live system memory pressure"
+  desc "Lightweight CLI for checking live system memory pressure"
   homepage "https://github.com/gitshiva/memory-pressure-gadget"
   url "https://github.com/gitshiva/memory-pressure-gadget/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "REPLACE_WITH_SOURCE_TARBALL_SHA256"
+  sha256 "9fcdbe4fef475b4688fb6bcabf78a9eb5e0295f04e79d45f4c70c4e791cec55d"
   license "MIT"
 
   depends_on macos: :tahoe
