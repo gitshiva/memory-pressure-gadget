@@ -18,9 +18,9 @@ if [[ -n "${SWIFTPM_FLAGS:-}" ]]; then
 fi
 
 echo "Building release binaries..."
-swift build "${EXTRA_FLAGS[@]}" -c release
+swift build ${EXTRA_FLAGS[@]+"${EXTRA_FLAGS[@]}"} -c release
 
-BIN_DIR="$(swift build "${EXTRA_FLAGS[@]}" -c release --show-bin-path)"
+BIN_DIR="$(swift build ${EXTRA_FLAGS[@]+"${EXTRA_FLAGS[@]}"} -c release --show-bin-path)"
 APP_BIN="${BIN_DIR}/${APP_NAME}"
 CLI_BIN="${BIN_DIR}/memory-pressure-gadget"
 
