@@ -61,6 +61,15 @@ brew install --cask gitshiva/tap/memory-pressure-gadget
 brew install gitshiva/tap/memory-pressure-gadget
 ```
 
+The current GUI app is not Developer ID-signed or notarized, so macOS may report it as damaged on first launch. If you trust the release, remove its quarantine attribute and open it:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/MemoryPressureGadget.app
+open /Applications/MemoryPressureGadget.app
+```
+
+This bypasses Gatekeeper's quarantine check for this app. If you installed it somewhere other than `/Applications`, use that path instead. The CLI-only formula is unaffected.
+
 To uninstall:
 
 ```bash
